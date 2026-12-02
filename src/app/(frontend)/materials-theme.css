@@ -1,0 +1,132 @@
+/* Materials Lab has its own inverted palette; other labs keep their light theme. */
+.materials-page {
+  --materials-canvas: #655a9c;
+  --materials-header: #54477f;
+  --materials-on-canvas: #fffaf6;
+  --materials-on-canvas-muted: #e9e3f8;
+  --materials-surface: #fffaf5;
+  --materials-ink: #302646;
+  --materials-muted: #645b78;
+  --materials-accent: #ffe0cb;
+  --materials-line: #ded3e9;
+  color: var(--materials-on-canvas);
+  background: var(--materials-canvas);
+}
+
+.materials-page .materials-topbar {
+  grid-template-columns: 220px 1fr 104px;
+  background: var(--materials-header);
+  border-color: #ffffff29;
+}
+
+.materials-page .materials-brand { color: var(--materials-on-canvas); }
+.materials-page .step { color: var(--materials-on-canvas-muted); }
+.materials-page .step b { border-color: #c3b7e1; }
+.materials-page .step.active { color: var(--materials-header); background: #f3edff; }
+.materials-page .step.active b { color: #fff; background: var(--materials-header); border-color: var(--materials-header); }
+.materials-page .utility-button { color: var(--materials-on-canvas); background: #ffffff12; border-color: #ffffff52; }
+.materials-page .utility-button:hover { color: var(--materials-header); background: var(--materials-on-canvas); border-color: var(--materials-on-canvas); }
+
+.materials-page :is(.materials-hero h1, .material-detail-intro h1, .compare-page h1, .experiment-result > h1, .journal-confirmation h1) {
+  color: var(--materials-on-canvas);
+}
+
+.materials-page :is(.materials-hero > p:last-child, .material-lead, .compare-intro, .journal-confirmation > p:not(.eyebrow), .chem-return p) {
+  color: var(--materials-on-canvas-muted);
+}
+
+.materials-page :is(.materials-hero, .compare-page, .experiment-result, .journal-confirmation) > .eyebrow,
+.materials-page .material-detail-intro .eyebrow,
+.materials-page :is(.behavior-section, .laundry-consequences) > .eyebrow {
+  color: var(--materials-accent);
+}
+
+.materials-page .material-detail-intro dt,
+.materials-page .material-detail-intro figcaption { color: var(--materials-on-canvas-muted); }
+.materials-page .material-detail-intro dd { color: var(--materials-on-canvas); }
+.materials-page .material-detail-intro dl > div,
+.materials-page .feel-section { border-color: #ffffff38; }
+.materials-page .feel-section span { color: #514479; background: #f0e9ff; }
+.materials-page .text-back { color: var(--materials-on-canvas); }
+
+.materials-page :is(.material-card, .chemistry-lab, .property-grid article, .laundry-consequences article, .care-approach, .comparison-table article, .comparison-experiments, .experiment-fabric, .experiment-controls, .result-fabric, .chem-trial) {
+  color: var(--materials-ink);
+  background: var(--materials-surface);
+  border-color: var(--materials-line);
+}
+
+.materials-page .material-card:hover { box-shadow: 0 18px 42px #2e23542e; }
+.materials-page :is(.material-card p, .property-grid p, .laundry-consequences article p, .care-warning, .comparison-table article > p, .result-fabric p) {
+  color: var(--materials-muted);
+}
+.materials-page .material-category,
+.materials-page :is(.chemistry-lab, .care-approach, .experiment-fabric, .comparison-experiments) .eyebrow { color: #855179; }
+
+.materials-page .material-filters button { color: #fffaf6; background: #7568aa; border-color: #c3b6e6; }
+.materials-page .material-filters button:hover { background: #54477f; }
+.materials-page .material-filters button.chosen { color: #54477f; background: var(--materials-on-canvas); border-color: var(--materials-on-canvas); }
+
+.materials-page .secondary { color: var(--materials-on-canvas); background: transparent; border-color: #d3c7ec; }
+.materials-page .secondary:hover { color: var(--materials-header); background: var(--materials-on-canvas); }
+.materials-page :is(.comparison-table, .comparison-experiments, .chem-trial) .secondary { color: #514479; background: #f4effa; border-color: #d6cbe7; }
+.materials-page :is(.comparison-table, .comparison-experiments, .chem-trial) .secondary:hover { background: #e7ddf4; }
+
+.materials-page .primary,
+.materials-page .materials-laundry-cta { color: #44335e; background: var(--materials-accent); border-color: var(--materials-accent); }
+.materials-page .primary:hover,
+.materials-page .materials-laundry-cta:hover { background: #fff0e4; border-color: #fff0e4; box-shadow: 0 8px 24px #30224626; }
+.materials-page .primary:disabled { color: #665576; background: #d7cce3; border-color: #d7cce3; box-shadow: none; }
+.materials-page .confirmation-mark { color: var(--materials-header); background: var(--materials-accent); }
+
+.materials-page .compare-selectors label { color: var(--materials-on-canvas-muted); }
+.materials-page .compare-selectors select { color: var(--materials-ink); background: var(--materials-surface); border-color: var(--materials-line); }
+.materials-page :is(button, select, textarea):focus-visible { outline-color: var(--materials-accent); }
+.materials-page :is(.comparison-table, .comparison-experiments, .chemistry-lab, .experiment-controls, .chem-trial) :is(button, select, textarea):focus-visible { outline-color: #655a9c; }
+
+@media (max-width: 760px) {
+  .materials-page .materials-topbar { grid-template-columns: 1fr auto; }
+  .materials-page .materials-topbar .topbar-actions { grid-column: 2; grid-row: 1; }
+}
+
+@keyframes fab-investigate {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Interlocking silhouettes make the code palette readable without color alone. */
+.logic-block {
+  position: relative;
+  min-height: 40px;
+  border: 1px solid #0002;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 0 3px 0 #30264624;
+}
+.logic-block-control { color: #68451f; background: #efc887; }
+.logic-block-condition { color: #fffaf5; background: #7b64a8; border-radius: 22px; }
+.logic-block-action { color: #fffaf5; background: #547459; }
+.logic-block-control::after,
+.logic-block-action::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -6px;
+  width: 22px;
+  height: 7px;
+  border-radius: 0 0 5px 5px;
+  background: inherit;
+  z-index: 1;
+}
+.logic-code-canvas {
+  background-color: #faf7fc;
+  background-image: radial-gradient(#c9bdd7 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.materials-page .logic-block:focus-visible,
+.materials-page .logic-code-canvas :is(button, select):focus-visible {
+  outline: 3px solid #44335e;
+  outline-offset: 4px;
+}
