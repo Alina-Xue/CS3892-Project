@@ -312,7 +312,6 @@ function AddClothingModal({ onClose, onSave }: { onClose: () => void; onSave: (g
   const [labelPhoto, setLabelPhoto] = useState('')
   const [cameraError, setCameraError] = useState('')
   const [cameraLoading, setCameraLoading] = useState(false)
-  const [cameraActive, setCameraActive] = useState(false)
   const [scanLoading, setScanLoading] = useState(false)
   const [scanError, setScanError] = useState('')
   const [scanDebugError, setScanDebugError] = useState('')
@@ -326,7 +325,6 @@ function AddClothingModal({ onClose, onSave }: { onClose: () => void; onSave: (g
   const stopCamera = () => {
     streamRef.current?.getTracks().forEach(track => track.stop())
     streamRef.current = null
-    setCameraActive(false)
   }
 
   const startCamera = async () => {
@@ -350,7 +348,6 @@ function AddClothingModal({ onClose, onSave }: { onClose: () => void; onSave: (g
       streamRef.current = stream
       if (videoRef.current) {
         videoRef.current.srcObject = stream
-        setCameraActive(true)
         await videoRef.current.play()
       }
     } catch (error) {
@@ -495,7 +492,7 @@ function AddClothingModal({ onClose, onSave }: { onClose: () => void; onSave: (g
               ? <Image width={900} height={750} src={photo} alt="Your captured clothing item" />
               : <video ref={videoRef} autoPlay playsInline muted aria-label="Live camera preview" />}
             {!photo && cameraLoading && <div className="camera-status"><span className="camera-spinner" />Starting camera…</div>}
-            {!photo && !cameraLoading && !cameraError && !cameraActive && <div className="camera-status"><CameraIcon /><strong>Ready to use your camera?</strong><p>We will ask for permission only after you choose to enable it.</p><button className="primary" type="button" onClick={startCamera}>Enable camera</button></div>}
+            {!photo && !cameraLoading && !cameraError && <div className="camera-status"><CameraIcon /><strong>Ready to use your camera?</strong><p>We will ask for permission only after you choose to enable it.</p><button className="primary" type="button" onClick={startCamera}>Enable camera</button></div>}
             {!photo && cameraError && <div className="camera-error"><strong>Camera unavailable</strong><p>{cameraError}</p><button className="secondary" onClick={startCamera}>Try again</button></div>}
           </div>
           <div className="camera-actions">
@@ -805,7 +802,7 @@ export default function App() {
     <header className="topbar"><a className="brand" onClick={openHome}><span className="brand-mark"><Image width={900} height={750} src={tshirtIcon} alt="" /></span> Laundry Lab</a>{view === 'labels'
       ? <nav className="lab-switcher" aria-label="Labs"><button className="step active" onClick={openLabelLab}><b>01</b><span>Label Lab</span></button><button className="step" onClick={openMaterialsLab}><b>02</b><span>Fab Lab</span></button><button className="step" onClick={openLaundryLab}><b>03</b><span>Laundry Lab</span></button></nav>
       : <nav className="simulation-progress" aria-label="Simulation progress" style={{ '--progress': `${((stage - 1) / (simulationStages.length - 1)) * 100}%` } as React.CSSProperties}>{simulationStages.map((name, i) => { const stageNumber = i + 1; return <button key={name} disabled={stageNumber > stage} onClick={() => go(stageNumber)} className={`progress-step ${stageNumber === stage ? 'active' : ''} ${stageNumber < stage ? 'done' : ''}`}><i aria-hidden="true" /><span>{name}</span></button> })}</nav>}
-      <div className="topbar-actions">{view === 'simulation' && <><button className="utility-button journal-btn" aria-label="Open laundry journal" title="Laundry journal" onClick={() => setJournalOpen(j => !j)}><UtilityIcon name="journal" /></button><button className="utility-button" aria-label="Reset simulation" title="Reset simulation" onClick={() => { setAutomationEnabled(false); setStage(1); setLoad([]); setWash({ Temperature: 'Cold', Cycle: 'Normal', Spin: 'Medium' }); setDryChoices({}); setDryerHeat('Low heat'); setSaved(false); setHistory({}); setRunOutcomes({}); setCareLabelOpen(false); setCycleResult(null); setNote(''); setJournalEntries([]); setJournalOpen(false); setCustomGarments([]); setSelected(garments[0]); setGarmentColors(colors => Object.fromEntries(Object.entries(colors).filter(([id]) => !id.startsWith('custom-')))); localStorage.removeItem('laundry-lab-note'); localStorage.removeItem('laundry-lab-journal'); localStorage.removeItem('laundry-lab-wardrobe') }}><UtilityIcon name="reset" /></button></>}<button className={`utility-button home-link ${view === 'labels' ? 'label-home-link' : ''}`} aria-label="Go home" title="Home" onClick={openHome}><UtilityIcon name="home" /></button></div></header>
+      <div className="topbar-actions">{view === 'simulation' && <><button className="utility-button journal-btn" aria-label="Open laundry journal" title="Laundry journal" onClick={() => setJournalOpen(j => !j)}><UtilityIcon name="journal" /></button><button className="utility-button" aria-label="Reset simulation" title="Reset simulation" onClick={() => { setAutomationEnabled(false); setStage(1); setLoad([]); setWash({ Temperature: 'Cold', Cycle: 'Normal', Spin: 'Medium' }); setDryChoices({}); setDryerHeat('Low heat'); setSaved(false); setHistory({}); setRunOutcomes({}); setCareLabelOpen(false); setCycleResult(null); setNote(''); setJournalEntries([]); setJournalOpen(false); localStorage.removeItem('laundry-lab-note'); localStorage.removeItem('laundry-lab-journal') }}><UtilityIcon name="reset" /></button></>}<button className={`utility-button home-link ${view === 'labels' ? 'label-home-link' : ''}`} aria-label="Go home" title="Home" onClick={openHome}><UtilityIcon name="home" /></button></div></header>
     <section key={`${view}-${stage}`} className="page-head" data-step={`0${stage + 1}`}><p className="eyebrow">{view === 'labels' ? 'Label Lab · Learn' : `Step ${stage} · ${stage === 4 ? 'Observe' : 'Explore'}`}</p><h1>{pageTitle}</h1>{caption && <p>{caption}</p>}</section>
     {view === 'simulation' && stage < 4 && <section className="mx-auto mb-6 w-[calc(100%-30px)] max-w-[1240px] rounded-2xl border border-[#c9bdd7] bg-[#f4eef7] p-5 text-[#302646] sm:w-[calc(100%-80px)]" aria-label="Fab Lab automation">
       <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="m-0 text-base font-semibold">{automationEnabled ? 'Your Fab Lab blocks are in control' : 'Automate this load with Fab Lab blocks'}</h2><p className="mb-0 mt-2 text-xs leading-6 text-[#645b78]">{automationEnabled ? 'Only settings named in matching blocks are locked. Purple controls are set by blocks; every other setting is still your choice.' : 'Build your blocks once, then apply them to the clothes in this basket.'}</p></div><div className="flex flex-wrap gap-2"><button className="min-h-11 rounded-xl border border-[#b9abd0] px-4 text-xs font-semibold" disabled={processing !== null} onClick={editLaundryLogic}>{logicRules.length ? 'Edit blocks' : 'Build blocks'}</button>{logicRules.length > 0 && <button className="min-h-11 rounded-xl border border-[#b9abd0] bg-white px-4 text-xs font-semibold disabled:opacity-40" disabled={processing !== null || (!automationEnabled && !logicRules.every(scratchRuleComplete))} onClick={() => setAutomationEnabled(enabled => !enabled)}>{automationEnabled ? 'Use manual controls' : 'Enable my blocks'}</button>}</div></div>
